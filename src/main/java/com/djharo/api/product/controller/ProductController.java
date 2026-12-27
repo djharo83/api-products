@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/productos")
+@RequestMapping("/products")
 @RequiredArgsConstructor
 @Tag(name = "Productos", description = "Controlador para realizar operaciones CRUD sobre los productos informáticos")
 public class ProductController {

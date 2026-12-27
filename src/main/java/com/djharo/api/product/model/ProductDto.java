@@ -16,8 +16,6 @@ import java.math.BigDecimal;
 @Schema(description = "Modelo de datos para la transferencia de información de un producto")
 public class ProductDto {
 
-    @NotNull(message = "El identificador del producto es obligatorio")
-    @PositiveOrZero(message = "El identificador del producto no puede ser negativo")
     private Integer productId;
 
     @NotBlank(message = "El nombre no puede estar vacío")

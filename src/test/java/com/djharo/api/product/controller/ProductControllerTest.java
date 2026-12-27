@@ -46,13 +46,13 @@ class ProductControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/productos - Debe retornar la lista de productos con estado 200 OK")
+    @DisplayName("GET /api/products - Debe retornar la lista de productos con estado 200 OK")
     void getAllProducts_ShouldReturnList() throws Exception {
         // Given (Dado un comportamiento simulado)
         when(productService.getAllProducts()).thenReturn(List.of(productDto));
 
         // When & Then (Cuando se hace la petición, entonces se valida)
-        mockMvc.perform(get("/productos")
+        mockMvc.perform(get("/products")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].nombre").value("Teclado Mecánico RGB"))
@@ -60,38 +60,38 @@ class ProductControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/productos/{id} - Debe retornar el producto cuando existe")
+    @DisplayName("GET /api/products/{id} - Debe retornar el producto cuando existe")
     void getProductById_WhenProductExists_ShouldReturnProduct() throws Exception {
         // Given
         when(productService.getProductById(1)).thenReturn(Optional.of(productDto));
 
         // When & Then
-        mockMvc.perform(get("/productos/{id}", 1)
+        mockMvc.perform(get("/products/{id}", 1)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("Teclado Mecánico RGB"));
     }
 
     @Test
-    @DisplayName("GET /api/productos/{id} - Debe retornar 404 si el producto no existe")
+    @DisplayName("GET /api/products/{id} - Debe retornar 404 si el producto no existe")
     void getProductById_WhenProductDoesNotExist_ShouldReturn404() throws Exception {
         // Given
         when(productService.getProductById(99)).thenReturn(Optional.empty());
 
         // When & Then
-        mockMvc.perform(get("/api/productos/{id}", 99)
+        mockMvc.perform(get("/products/{id}", 99)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
 
     @Test
-    @DisplayName("POST /api/productos - Debe registrar un producto y retornar 201 Created")
+    @DisplayName("POST /api/products - Debe registrar un producto y retornar 201 Created")
     void saveProduct_WithValidData_ShouldReturn201() throws Exception {
         // Given
         when(productService.saveProduct(any(ProductDto.class))).thenReturn(productDto);
 
         // When & Then
-        mockMvc.perform(post("/productos")
+        mockMvc.perform(post("/products")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JsonUtils.asJsonString(productDto))) // Convertimos el objeto a JSON String
                 .andExpect(status().isCreated())
@@ -99,27 +99,27 @@ class ProductControllerTest {
     }
 
     @Test
-    @DisplayName("POST /api/productos - Debe retornar 400 Bad Request si fallan las validaciones de Jakarta")
+    @DisplayName("POST /api/products - Debe retornar 400 Bad Request si fallan las validaciones de Jakarta")
     void saveProduct_WithInvalidData_ShouldReturn400() throws Exception {
         // Creamos un DTO inválido (nombre vacío) para disparar @Valid
         ProductDto invalidDto = new ProductDto();
         invalidDto.setNombre("");
 
         // When & Then
-        mockMvc.perform(post("/productos")
+        mockMvc.perform(post("/products")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JsonUtils.asJsonString(invalidDto)))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
-    @DisplayName("PUT /api/productos/{id} - Debe actualizar y retornar 200 OK")
+    @DisplayName("PUT /api/products/{id} - Debe actualizar y retornar 200 OK")
     void updateProduct_WhenExists_ShouldReturn200() throws Exception {
         // Given
         when(productService.updateProduct(eq(1), any(ProductDto.class))).thenReturn(Optional.of(productDto));
 
         // When & Then
-        mockMvc.perform(put("/productos/{id}", 1)
+        mockMvc.perform(put("/products/{id}", 1)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JsonUtils.asJsonString(productDto)))
                 .andExpect(status().isOk())
@@ -127,24 +127,24 @@ class ProductControllerTest {
     }
 
     @Test
-    @DisplayName("DELETE /api/productos/{id} - Debe retornar 204 No Content si se elimina con éxito")
+    @DisplayName("DELETE /api/products/{id} - Debe retornar 204 No Content si se elimina con éxito")
     void deleteProduct_WhenExists_ShouldReturn204() throws Exception {
         // Given
         when(productService.deleteProduct(1)).thenReturn(true);
 
         // When & Then
-        mockMvc.perform(delete("/productos/{id}", 1))
+        mockMvc.perform(delete("/products/{id}", 1))
                 .andExpect(status().isNoContent());
     }
 
     @Test
-    @DisplayName("DELETE /api/productos/{id} - Debe retornar 404 Not Found si no se encuentra el producto")
+    @DisplayName("DELETE /api/products/{id} - Debe retornar 404 Not Found si no se encuentra el producto")
     void deleteProduct_WhenNotFound_ShouldReturn404() throws Exception {
         // Given
         when(productService.deleteProduct(1)).thenReturn(false);
 
         // When & Then
-        mockMvc.perform(delete("/productos/{id}", 1))
+        mockMvc.perform(delete("/products/{id}", 1))
                 .andExpect(status().isNotFound());
     }
 }
