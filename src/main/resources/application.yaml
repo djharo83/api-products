@@ -1,0 +1,26 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: api-informatica
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_productos?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+#Aísla la documentación: Le ordena a Springdoc que ignore por completo los paquetes internos de Spring Boot, evitando que endpoints genéricos del sistema o de manejo de errores (como la ruta /error) se filtren en la interfaz visual.
+springdoc:
+  packages-to-scan: com.djharo.api.controller
