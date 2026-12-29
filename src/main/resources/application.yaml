@@ -21,6 +21,11 @@ spring:
       hibernate:
         format_sql: true
 
+  #para mostrar el texto el campo message de las ResponseStatusException en el JSON de respuesta y no devuelva "message": ""
+  web:
+    error:
+      include-message: always
+
 #Aísla la documentación: Le ordena a Springdoc que ignore por completo los paquetes internos de Spring Boot, evitando que endpoints genéricos del sistema o de manejo de errores (como la ruta /error) se filtren en la interfaz visual.
 springdoc:
   packages-to-scan: com.djharo.api.product.controller
