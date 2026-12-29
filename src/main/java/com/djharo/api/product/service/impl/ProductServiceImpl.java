@@ -84,7 +84,7 @@ public class ProductServiceImpl implements ProductService {
                         "El producto con ID " + id + " no existe"
                 ));
 
-        int newStock = productFound.getStock() + quantity;
+        int newStock = productFound.getStock() + quantity; //quantity puede ser positivo (aumenta stock) o negativo (disminuye stock)
 
         if (newStock < 0) {
             throw new ResponseStatusException(

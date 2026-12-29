@@ -8,8 +8,8 @@ spring:
     name: api-products
   datasource:
     url: jdbc:mysql://localhost:3306/db_productos?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: root
+    username: usuario_tienda_informatica
+    password: TiendaInformatica1983
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -23,4 +23,4 @@ spring:
 
 #Aísla la documentación: Le ordena a Springdoc que ignore por completo los paquetes internos de Spring Boot, evitando que endpoints genéricos del sistema o de manejo de errores (como la ruta /error) se filtren en la interfaz visual.
 springdoc:
-  packages-to-scan: com.djharo.api.controller
+  packages-to-scan: com.djharo.api.product.controller

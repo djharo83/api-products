@@ -1,5 +1,6 @@
 package com.djharo.api.product.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -16,6 +17,8 @@ import java.math.BigDecimal;
 @Schema(description = "Modelo de datos para la transferencia de información de un producto")
 public class ProductDto {
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY, description = "ID único generado automáticamente", example = "1") //Para que no se muestre en la documentación de Swagger, ya que es un campo interno generado automáticamente por la base de datos.
     private Integer productId;
 
     @NotBlank(message = "El nombre no puede estar vacío")

@@ -83,7 +83,7 @@ public class ProductController {
     }
 
     // 5. ACTULIZAR EL STOCK DE UN PRODUCTO (UDATE)
-    @Operation(summary = "Actualizar el stock de un producto", description = "Reduce el stock de un producto existente cuando se raliza un pedido.")
+    @Operation(summary = "Actualizar el stock de un producto", description = "Reduce el stock de un producto existente cuando se raliza un pedido o aumenta el stock si se cancela un pedido.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Producto actualizado con éxito"),
             @ApiResponse(responseCode = "400", description = "Datos provistos erróneos"),
